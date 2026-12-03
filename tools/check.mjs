@@ -30,6 +30,8 @@ const LAYOUT = `(() => {
   const name = (t) => '«' + t.textContent.trim().slice(0, 28) + '»'
   if (!cover && !tall && panel.scrollHeight > panel.clientHeight + 4) out.push('панель не помещается, скрыто ' + (panel.scrollHeight - panel.clientHeight) + ' px')
   if (!cover && panel.scrollWidth > panel.clientWidth + 2) out.push('панель шире своего места')
+  const main = panel.querySelector('.actions .btn.primary')
+  if (!cover && tall && main && box(main).bottom > box(panel).bottom + 2) out.push('главная кнопка видна только после прокрутки')
   const parts = [...document.querySelectorAll('#readout > *')]
   tags.forEach((t, i) => {
     const a = box(t)
