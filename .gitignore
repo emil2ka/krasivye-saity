@@ -1,0 +1,11 @@
+material/*
+!material/.gitkeep
+sites/*
+!sites/.gitkeep
+examples/*
+!examples/.gitkeep
+node_modules
+dist
+dist-offline
+.frames
+.DS_Store
